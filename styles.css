@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0b1020;
+  color: #e5eefc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 0%, #1b2c50 0%, #0b1020 62%);
+  overscroll-behavior: none;
+}
+
+.game-shell { width: min(100%, 1120px); padding: 18px; }
+.game-header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.game-header h1 { margin: 0; font-size: clamp(1.15rem, 3vw, 1.8rem); letter-spacing: .08em; }
+.game-header h1 span { color: #8da6cb; font-size: .62em; font-weight: 500; letter-spacing: .02em; }
+.game-header p { margin: 0; color: #8da6cb; font-size: .82rem; }
+
+.game-frame { position: relative; width: 100%; overflow: hidden; border: 1px solid #33466a; border-radius: 14px; background: #121b2d; box-shadow: 0 20px 60px #0007; }
+canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: none; image-rendering: pixelated; }
+.instructions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 12px 2px; color: #8da6cb; font-size: .78rem; }
+kbd { margin: 0 2px; padding: 2px 6px; border: 1px solid #405579; border-radius: 4px; color: #d9e7ff; background: #1b2942; font-family: inherit; }
+.status { margin-left: auto; color: #70e1ae; }
+
+.mobile-controls { display: none; position: absolute; inset: auto 16px 16px; justify-content: space-between; align-items: end; pointer-events: none; }
+.control-group { display: flex; gap: 10px; }
+.control-button { width: 58px; height: 58px; border: 1px solid #b9d6ff88; border-radius: 50%; color: #eaf3ff; background: #182b4dcc; box-shadow: 0 4px 12px #0006; font-size: 1.35rem; touch-action: none; user-select: none; -webkit-user-select: none; pointer-events: auto; }
+.control-button:active, .control-button.is-active { background: #3875b9dd; transform: translateY(1px); }
+
+@media (max-width: 700px), (pointer: coarse) {
+  .game-shell { padding: 10px; }
+  .game-header { margin-bottom: 8px; }
+  .game-header p, .instructions span:not(.status) { display: none; }
+  .instructions { padding: 8px 2px; }
+  .mobile-controls { display: flex; }
+  .status { margin-left: 0; }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#101827" />
+    <title>SWORD — Fase 1</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <h1>SWORD <span>· Fase 1</span></h1>
+        <p>Motor de movimiento y física</p>
+      </header>
+
+      <section class="game-frame" aria-label="Prototipo jugable SWORD">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Área de juego"></canvas>
+        <div class="mobile-controls" aria-label="Controles táctiles">
+          <div class="control-group">
+            <button class="control-button" data-control="left" aria-label="Mover a la izquierda">◀</button>
+            <button class="control-button" data-control="right" aria-label="Mover a la derecha">▶</button>
+          </div>
+          <button class="control-button jump-button" data-control="jump" aria-label="Saltar">▲</button>
+        </div>
+      </section>
+
+      <footer class="instructions">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> mover</span>
+        <span><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Espacio</kbd> saltar</span>
+        <span class="status" id="statusText">Listo</span>
+      </footer>
+    </main>
+    <script src="game.js" defer></script>
+  </body>
+</html>
